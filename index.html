@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="Le Jardin Doré, cuisine de saison et produits frais. Découvrez notre carte et réservez votre table.">
+  <title>Le Jardin Doré — Cuisine de saison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f8f5ef;
+      --paper: #fffdf9;
+      --ink: #272b22;
+      --muted: #74766c;
+      --green: #344a37;
+      --green-light: #e8ede2;
+      --orange: #c77c4d;
+      --line: #e8e2d8;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1140px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid rgb(39 43 34 / 8%); background: rgb(248 245 239 / 94%); backdrop-filter: blur(12px); }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-icon { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--green); border-radius: 50%; color: var(--green); font: 21px var(--serif); }
+    .brand-name { font: 600 17px var(--serif); letter-spacing: -.02em; }
+    .brand-name small { display: block; color: var(--muted); font: 9px var(--sans); letter-spacing: .19em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #55584f; font-size: 13px; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav .button { padding: 10px 17px; }
+
+    .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 1px solid var(--green); border-radius: 3px; background: var(--green); color: white; font-size: 12px; font-weight: 600; letter-spacing: .035em; text-decoration: none; transition: background .2s, transform .2s; }
+    .button:hover { transform: translateY(-2px); background: #263a29; }
+    .button-outline { background: transparent; color: var(--green); }
+    .button-outline:hover { color: white; }
+    .hero { display: grid; min-height: 570px; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 50px; padding-block: 54px 66px; }
+    .eyebrow { color: var(--orange); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 520px; margin: 17px 0; font: 500 clamp(47px, 6vw, 74px)/1.04 var(--serif); letter-spacing: -.045em; }
+    h1 em { color: var(--orange); font-weight: 500; }
+    .hero-copy { max-width: 420px; margin-bottom: 25px; color: var(--muted); font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-note { display: flex; align-items: center; gap: 8px; margin-top: 28px; color: var(--muted); font-size: 11px; }
+    .hero-note span { color: var(--orange); letter-spacing: .12em; }
+    .hero-visual { position: relative; min-height: 450px; }
+    .hero-photo { position: absolute; inset: 0 28px 24px 0; overflow: hidden; background: #d4d0c5; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-tag { position: absolute; right: 0; bottom: 0; width: 175px; padding: 20px; background: var(--green); color: white; }
+    .photo-tag strong { display: block; font: 600 22px var(--serif); }
+    .photo-tag span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .round-note { position: absolute; top: 23px; right: 4px; display: grid; width: 84px; height: 84px; place-items: center; border: 1px solid var(--cream); border-radius: 50%; background: var(--orange); color: white; font: 600 12px/1.25 var(--serif); text-align: center; transform: rotate(8deg); }
+
+    .ticker { border-block: 1px solid var(--line); background: #f1eee7; }
+    .ticker-inner { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; padding-block: 15px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .ticker-inner span::before { margin-right: 10px; color: var(--orange); content: "✳"; }
+    section { padding-block: 88px; }
+    .section-heading { max-width: 620px; margin: 0 auto 38px; text-align: center; }
+    .section-heading h2 { margin: 10px 0; font: 500 clamp(34px, 4.5vw, 49px)/1.13 var(--serif); letter-spacing: -.035em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+    .menu { background: var(--paper); }
+    .menu-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 30px; }
+    .menu-tab { padding: 9px 18px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font: 600 11px var(--sans); }
+    .menu-tab[aria-selected="true"] { border-color: var(--green); background: var(--green); color: white; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
+    .dish { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 15px; padding: 13px; border: 1px solid var(--line); background: var(--paper); }
+    .dish img { width: 90px; height: 80px; object-fit: cover; }
+    .dish h3 { margin: 0 0 4px; font: 600 17px var(--serif); }
+    .dish p { margin: 0; color: var(--muted); font-size: 11px; }
+    .price { align-self: start; padding-top: 3px; color: var(--green); font: 600 14px var(--serif); white-space: nowrap; }
+    .menu-footnote { margin: 23px 0 0; color: var(--muted); font-size: 11px; text-align: center; }
+
+    .story { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; }
+    .story-photo { position: relative; min-height: 390px; }
+    .story-photo img { width: 100%; height: 390px; object-fit: cover; }
+    .story-stamp { position: absolute; right: -20px; bottom: 20px; padding: 17px 20px; background: var(--orange); color: white; font: 500 17px var(--serif); }
+    .story-copy h2 { margin: 11px 0 17px; font: 500 clamp(35px, 4vw, 48px)/1.12 var(--serif); letter-spacing: -.04em; }
+    .story-copy p { color: var(--muted); font-size: 13px; }
+    .story-copy .button { margin-top: 9px; }
+
+    .visit { padding: 0; background: var(--green); color: white; }
+    .visit-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding-block: 72px; }
+    .visit h2 { margin: 10px 0 14px; font: 500 clamp(36px, 4vw, 50px)/1.1 var(--serif); letter-spacing: -.04em; }
+    .visit-copy { max-width: 420px; color: #d3dccf; font-size: 13px; }
+    .visit .eyebrow { color: #edba96; }
+    .visit-details { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding-top: 13px; }
+    .detail { padding-top: 13px; border-top: 1px solid rgb(255 255 255 / 22%); }
+    .detail strong { display: block; margin-bottom: 6px; color: #edba96; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+    .detail span { color: #f3f3ed; font-size: 12px; }
+    .visit-cta { display: inline-flex; margin-top: 25px; padding-bottom: 3px; border-bottom: 1px solid #edba96; color: white; font-size: 12px; text-decoration: none; }
+
+    footer { padding-block: 23px; background: #27372a; color: #c7d0c4; font-size: 10px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    .footer-inner a { text-decoration: none; }
+    .toast { position: fixed; right: 18px; bottom: 18px; z-index: 9; padding: 11px 15px; background: var(--green); color: white; font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 34px, 600px); }
+      .nav { min-height: 66px; }
+      .nav-links { gap: 15px; font-size: 11px; }
+      .nav-links a:first-child { display: none; }
+      .nav .button { min-height: 38px; padding: 0 11px; font-size: 10px; }
+      .hero { min-height: 0; grid-template-columns: 1fr; gap: 35px; padding-block: 54px; }
+      .hero-visual { min-height: 380px; }
+      .ticker-inner { gap: 13px 20px; font-size: 9px; }
+      section { padding-block: 64px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .story { grid-template-columns: 1fr; gap: 38px; }
+      .story-photo, .story-photo img { min-height: 300px; height: 300px; }
+      .story-stamp { right: -8px; }
+      .visit-inner { grid-template-columns: 1fr; gap: 28px; padding-block: 58px; }
+    }
+    @media (max-width: 460px) {
+      .wrap { width: calc(100% - 28px); }
+      .brand-name { font-size: 15px; }
+      .nav-links { gap: 10px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .hero { padding-top: 43px; }
+      h1 { font-size: 48px; }
+      .hero-visual { min-height: 300px; }
+      .photo-tag { width: 145px; padding: 14px; }
+      .photo-tag strong { font-size: 19px; }
+      .round-note { width: 70px; height: 70px; font-size: 10px; }
+      .dish { grid-template-columns: 68px 1fr auto; gap: 10px; padding: 9px; }
+      .dish img { width: 68px; height: 68px; }
+      .dish h3 { font-size: 15px; }
+      .dish p { font-size: 10px; }
+      .price { font-size: 12px; }
+      .visit-details { gap: 18px 12px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navigation principale">
+      <a class="brand" href="#accueil">
+        <span class="brand-icon" aria-hidden="true">J</span>
+        <span class="brand-name">Le Jardin Doré<small>Restaurant · Cuisine de saison</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#carte">La carte</a>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#contact">Nous trouver</a>
+      </div>
+      <a class="button" href="mailto:bonjour@lejardindore.fr?subject=R%C3%A9servation%20de%20table">Réserver une table <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" id="accueil">
+        <div>
+          <div class="eyebrow">Une cuisine sincère, au fil des saisons</div>
+          <h1>Le goût des<br>belles <em>choses.</em></h1>
+          <p class="hero-copy">Une table de quartier, des produits de saison et le plaisir de bien manger. Bienvenue chez vous, au Jardin Doré.</p>
+          <div class="hero-actions">
+            <a class="button" href="#carte">Découvrir la carte <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="#histoire">Notre histoire</a>
+          </div>
+          <div class="hero-note"><span>★★★★★</span> Une cuisine maison, préparée avec amour</div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Une belle table dressée dans un restaurant chaleureux" fetchpriority="high">
+          </div>
+          <div class="round-note">Fait maison<br>avec amour</div>
+          <div class="photo-tag"><strong>Depuis 2018</strong><span>Le goût du partage</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ticker" aria-label="Nos engagements">
+      <div class="ticker-inner wrap"><span>Produits frais</span><span>Cuisine maison</span><span>Producteurs locaux</span><span>Bonne humeur</span></div>
+    </div>
+
+    <section class="menu" id="carte">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">À table !</div>
+          <h2>La carte du moment</h2>
+          <p>Des produits de saison, des assiettes généreuses et une carte qui change au rythme du marché.</p>
+        </div>
+        <div class="menu-tabs" role="tablist" aria-label="Catégories du menu">
+          <button class="menu-tab" type="button" role="tab" aria-selected="true" data-menu="plats">Les incontournables</button>
+          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-menu="desserts">Les douceurs</button>
+        </div>
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+        <p class="menu-footnote">Carte susceptible d’évoluer selon les arrivages · Demandez-nous les options végétariennes.</p>
+      </div>
+    </section>
+
+    <section id="histoire">
+      <div class="wrap story">
+        <div class="story-photo">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Le cadre accueillant et lumineux du restaurant" loading="lazy">
+          <div class="story-stamp">Une histoire de famille</div>
+        </div>
+        <div class="story-copy">
+          <div class="eyebrow">Notre maison, votre table</div>
+          <h2>Un peu de jardin.<br>Beaucoup de cœur.</h2>
+          <p>Au Jardin Doré, on aime les choses simples : les légumes cueillis à maturité, le pain encore tiède et les longues conversations autour de la table.</p>
+          <p>Chaque matin, notre équipe imagine une cuisine généreuse avec les produits des artisans et producteurs qui nous entourent. Ici, tout est fait maison et servi avec le sourire.</p>
+          <a class="button button-outline" href="#contact">Venez nous rencontrer <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="contact">
+      <div class="wrap visit-inner">
+        <div>
+          <div class="eyebrow">On vous garde une place ?</div>
+          <h2>À très vite<br>autour de la table.</h2>
+          <p class="visit-copy">Pour un déjeuner ensoleillé, un dîner entre amis ou une occasion à fêter : notre porte est ouverte.</p>
+          <a class="visit-cta" href="mailto:bonjour@lejardindore.fr?subject=R%C3%A9servation%20de%20table">bonjour@lejardindore.fr&nbsp; ↗</a>
+        </div>
+        <div class="visit-details">
+          <div class="detail"><strong>Adresse</strong><span>12 rue des Tilleuls<br>75011 Paris</span></div>
+          <div class="detail"><strong>Horaires</strong><span>Mar – Sam<br>12h – 14h · 19h – 22h</span></div>
+          <div class="detail"><strong>Téléphone</strong><span>01 42 00 00 00</span></div>
+          <div class="detail"><strong>À savoir</strong><span>Une envie spéciale ?<br>Appelez-nous avant de venir.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>© 2026 Le Jardin Doré · Cuisine de saison & bonne humeur</span><a href="#accueil">Retour en haut ↑</a></div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const dishes = {
+      plats: [
+        { name: "Burrata & tomates anciennes", description: "Basilic frais, huile d’olive, pain grillé", price: "14 €", image: "photo-1608039829572-78524f79c4c7" },
+        { name: "Poulet rôti du dimanche", description: "Jus au thym, pommes grenailles, légumes", price: "22 €", image: "photo-1532550907401-a500c9a57435" },
+        { name: "Risotto des sous-bois", description: "Champignons de saison, parmesan affiné", price: "19 €", image: "photo-1476124369491-e7addf5db371" },
+        { name: "Tarte fine aux légumes", description: "Légumes du marché, chèvre frais, salade", price: "18 €", image: "photo-1512621776951-a57141f2eefd" }
+      ],
+      desserts: [
+        { name: "Tarte au citron maison", description: "Crème citron, meringue légère", price: "9 €", image: "photo-1519915028121-7d3463d20b13" },
+        { name: "Fondant au chocolat", description: "Cœur coulant, glace vanille", price: "10 €", image: "photo-1606313564200-e75d5e30476c" },
+        { name: "Panna cotta de saison", description: "Fruits frais, coulis du moment", price: "8 €", image: "photo-1488477181946-6428a0291777" },
+        { name: "Café très gourmand", description: "Trois mini-desserts et un café", price: "12 €", image: "photo-1499636136210-6f4ee915583e" }
+      ]
+    };
+
+    const menuGrid = document.querySelector("#menu-grid");
+    const tabs = document.querySelectorAll(".menu-tab");
+
+    function renderMenu(category) {
+      menuGrid.replaceChildren(...dishes[category].map((dish) => {
+        const article = document.createElement("article");
+        article.className = "dish";
+
+        const image = document.createElement("img");
+        image.src = `https://images.unsplash.com/${dish.image}?auto=format&fit=crop&w=240&h=200&q=80`;
+        image.alt = dish.name;
+        image.loading = "lazy";
+
+        const details = document.createElement("div");
+        const name = document.createElement("h3");
+        name.textContent = dish.name;
+        const description = document.createElement("p");
+        description.textContent = dish.description;
+        details.append(name, description);
+
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = dish.price;
+
+        article.append(image, details, price);
+        return article;
+      }));
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+        renderMenu(tab.dataset.menu);
+      });
+    });
+
+    renderMenu("plats");
+  </script>
+</body>
+</html>
